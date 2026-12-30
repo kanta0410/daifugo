@@ -1,0 +1,7 @@
+:root{color-scheme:light dark;--bg:#fff;--sf:#f4f6f5;--ink:#1a1d1c;--ink2:#565d5a;--line:#d5dbd8;--g:#1b6a4c;--gw:#e6f1ec;--on:#fff;--card:#fff;--suit:#c02b2b;--good:#1a62c4;--goodw:#e4eefb;--bad:#c42f28;--badw:#fbe9e7}
+@media(prefers-color-scheme:dark){:root{--bg:#141716;--sf:#1e2321;--ink:#eef1ef;--ink2:#a9b2ae;--line:#3a423f;--g:#63c79c;--gw:#1c332a;--on:#0d1512;--card:#262c2a;--suit:#ff8f88;--good:#7db4ff;--goodw:#182b45;--bad:#ff928a;--badw:#421d1b}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "BIZ UDPGothic","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+a{color:var(--g)}:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.cd{display:inline-block;min-width:1.9em;text-align:center;border:1px solid var(--ink2);border-radius:.3em;background:var(--card);color:var(--ink);padding:0 .3em;line-height:1.5;margin:0 .15em .15em 0;white-space:nowrap;font-weight:700}
+.cd.h{color:var(--suit);border-color:var(--suit)}.cd.j{background:var(--ink);color:var(--bg)}
