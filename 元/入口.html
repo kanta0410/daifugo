@@ -33,7 +33,7 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <main>
 <section data-p="best" data-t="最善手">
 <!--最善手-->
-<p class="s" style="max-width:980px;margin:14px auto">計算はこの端末の中だけで行い、どこにも送りません。前に作った道具: <a href="道具/かんたんナビ.html">かんたんナビ</a>、<a href="道具/くわしい版.html">くわしい版</a>。<button id="help" hidden>使い方</button></p>
+<p class="s" style="max-width:980px;margin:14px auto">計算はこの端末の中だけで行い、どこにも送りません。前に作った道具(12月27日の計算): <a href="道具/かんたんナビ.html">かんたんナビ</a>、<a href="道具/くわしい版.html">くわしい版</a>。<button id="help" hidden>使い方</button></p>
 </section>
 <section data-p="joseki" data-t="定石" hidden>
 <h1>大富豪は「弱い札から順に」をやめると、平均で <span id="big" class="good"></span> 位ぶん良くなる</h1>
@@ -47,12 +47,12 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <h2>自分の番で考える順(7か条)</h2>
 <ol class="steps">
 <li><b>上がり切れるか。</b>返されない札を数え、それ以外が1組だけなら、返されない札から全部出して上がる。2・8・ジョーカーは最後に残さない。</li>
-<li><b>7と10で、1枚だけの弱い札を片づける。</b>ペアは崩さない。</li>
+<li><b>7と10で、1枚だけの札を弱い方から手放す。</b>ペアは崩さない。8・2・ジョーカー・7・10は残す。</li>
 <li><b>8と2はけちらない。</b>ほかに返せる札が無ければ使う。</li>
 <li><b>ジョーカーは、上がり切れると見えた時に使う。</b></li>
-<li><b>ジョーカー以外で返せるなら返す。</b>いちばん弱い札で。ペアを崩してもよい。</li>
-<li><b>親では、真ん中の1枚札から。</b>7・9・10あたり。ペアは小さい数字から。残り3組になったら弱い組から。</li>
-<li><b>革命は、残りが弱い札ばかりの時だけ。</b>迷ったら起こさない。</li>
+<li><b>ジョーカー以外で返せるなら返す。</b>いちばん弱い札で。組を崩すのは、8や2でも返せない時だけ。手札10枚以上でQ・K・Aの組なら、崩さずパス。</li>
+<li><b>自分から出す時は、真ん中から。</b>5〜Qの3枚組 → 9に近い1枚札 → 5〜Qのペア → ほかは弱い方から。</li>
+<li><b>革命は、残りの手札で3〜6がQ〜2より多い時だけ。</b>4枚以上多ければ、はっきり得。ジョーカー入りは、もっと弱い札だらけの時だけ。</li>
 </ol>
 <h2>1か所だけ変えると、どうなるか</h2>
 <div class="opp" role="group" aria-label="相手の強さ"></div>
@@ -60,11 +60,10 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 </section>
 <section data-p="seven" data-t="7・10・覚える札" hidden>
 <h1>7で渡す札、10で捨てる札、覚える札</h1>
-<p>どちらも「1枚だけの弱い札」。覚えるのは A・2・ジョーカー・♠3 の4種類。</p>
+<p>7も10も「1枚だけの札を弱い方から」。覚えるのは ♠3・ジョーカー・2・A の4種類で、大事なのもこの順。</p>
 <p class="s">7渡しと10捨ては地方ルールです。連盟の公式ルールにはありません。</p>
 <div class="opp" role="group" aria-label="相手の強さ"></div>
 <div data-groups="4"></div>
-<div data-extra="daifugo"></div>
 </section>
 <section data-p="count" data-t="何局面あるか" hidden>
 <!--局面の数-->
@@ -80,9 +79,10 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <div id="lim"><h2>この数字の限り</h2>
 <ul class="s">
 <li>計算機どうしの対戦の結果です。人どうしの対戦では確かめていません。</li>
-<li>「弱い」相手は、弱い札から順に出す計算機。「中くらい」は、札の大事さの点数を自動で調整した計算機。「強い」は、先読みの答えをまねて学習した計算機です。</li>
+<li>「弱い」相手は、弱い札から順に出す計算機。「中くらい」は、札の大事さの点数を自動で調整した計算機。「強い」は、先読みの答えをまねて学習した計算機です。定石に全部従っているのではなく、定石どおりの人よりはっきり強い相手です。</li>
 <li>1か所だけ変えた時の数字なので、いくつかを足し算する事はできません。</li>
-<li>灰色は、差がはっきりしない物(差が誤差の3倍より小さい)です。</li>
+<li>灰色は、差がはっきりしない物です(差が誤差の3倍より小さい、または別の配り札で確かめて同じにならなかった)。</li>
+<li>まず出す札・7渡し・10捨て・組を崩す・革命・覚える札・だましは、12月31日に計算し直した新しい数字です。</li>
 </ul></div>
 </main>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="margin-top:0">キーボードの使い方</h2><table>
@@ -95,20 +95,22 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=$$("section[data-p]"),names=P.map(p=>p.dataset.p);
 let page=0,opp=1,open=new Set(["zentai","nana"]);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const num=x=>(x<0?"−":"＋")+Math.abs(x).toFixed(2);
+const num=(x,n=2)=>(x<0?"−":"＋")+Math.abs(x).toFixed(n);
 $("#tabs").innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.dataset.t}</button>`).join("");
 $$("[data-i]").forEach(b=>b.onclick=()=>go(+b.dataset.i,b.classList.contains("it")));
 $$(".rule section").forEach(s=>{s.classList.add("it");s.tabIndex=-1});
 function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=["rule","best","count"].includes(names[page]);$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  try{history.replaceState(null,"","#"+names[page])}catch(e){}scrollTo(0,0);if(focus)$$("#tabs button")[page].focus({preventScroll:true})}
+// 並べる順。定石.json と 追加.json の項目をまぜて出す
+const ORDER=["zentai","gyakusan","saisho","kaesu","kaesu2","kirifuda","kakumei2","kakumei3","kakumei","kakumei4","shibari","seki","damashi","rule","nana","juu","itsu","oboeru","oboeru2"];
 function bars(g){const pick=r=>r.d.length==1?0:opp,max=Math.max(...g.items.flatMap(r=>r.d.map(Math.abs)));
- return g.items.map(r=>{const k=pick(r),d=r.d[k],se=r.se[k],no=Math.abs(d)<3*se||Math.abs(d)<.005,c=no?"":d<0?"good":"bad",w=(Math.abs(d)/max*49).toFixed(1);
- return`<div class="r"><div class="n"><span>${esc(r.n)}</span><span class="v ${c}">${num(d)}位${no?" 差は不明":d<0?" 良い":" 悪い"}</span></div><div class="t"><i class="${no?"no":d<0?"gd":"bd"}"${no?"":` style="width:${w}%"`}></i></div></div>`}).join("")}
+ return g.items.map(r=>{const k=pick(r),d=r.d[k],se=r.se[k],no=r.no?r.no[k]:Math.abs(d)<3*se||Math.abs(d)<.005,c=no?"":d<0?"good":"bad",w=(Math.abs(d)/max*49).toFixed(1);
+ return`<div class="r"><div class="n"><span>${esc(r.n)}</span><span class="v ${c}">${num(d,g.dec)}位${no?" 差なし":d<0?" 良い":" 悪い"}</span></div><div class="t"><i class="${no?"no":d<0?"gd":"bd"}"${no?"":` style="width:${w}%"`}></i></div></div>`}).join("")}
 function card(g){const o=open.has(g.id),one=g.items.every(r=>r.d.length==1);
- return`<div class="g"><button class="it" data-g="${g.id}" aria-expanded="${o}"><b>${esc(g.title)}</b></button><div class="in"${o?"":" hidden"}><p>${esc(g.lead)}</p><div class="ax"><span class="good">← 良くなる</span><span class="bad">悪くなる →</span></div>${bars(g)}${g.items.length>1&&g.items.every(r=>Math.min(...r.d)>0)?'<p class="s">全部赤なのは、いちばん良い打ち方と比べているからです。1つに決めるなら、棒が短い物を選びます。</p>':""}<p class="s">${esc(g.base)}。${one?"":`相手: ${D["定石"].meta["相手"][opp]}。`}誤差は±${Math.max(...g.items.map(r=>1.96*r.se[r.d.length==1?0:opp])).toFixed(3)}位まで(95%)。</p></div></div>`}
+ return`<div class="g"><button class="it" data-g="${g.id}" aria-expanded="${o}"><b>${esc(g.title)}</b></button><div class="in"${o?"":" hidden"}><p>${esc(g.lead)}</p>${g.lines?`<ul>${g.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`:`<div class="ax"><span class="good">← 良くなる</span><span class="bad">悪くなる →</span></div>${bars(g)}${g.items.length>1&&g.items.every(r=>Math.min(...r.d)>0)&&g.aka!==""?`<p class="s">${esc(g.aka||"全部赤なのは、いちばん良い打ち方と比べているからです。1つに決めるなら、棒が短い物を選びます。")}</p>`:""}<p class="s">${esc(g.base)}。${one?"":`相手: ${D["定石"].meta["相手"][opp]}。`}誤差は±${Math.max(...g.items.map(r=>1.96*r.se[r.d.length==1?0:opp])).toFixed(3)}位まで(95%)。</p></div></div>`}`}
 function draw(){const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.g;
- const J=D["定石"];$$("[data-groups]").forEach(e=>e.innerHTML=J.groups.filter(g=>g.page==e.dataset.groups).map(card).join(""));
- $$("[data-extra]").forEach(e=>{const x=D[e.dataset.extra=="shichi"?"七並べ":"追加"];e.innerHTML=x&&x.groups?(x.lead?`<p>${esc(x.lead)}</p>`:"")+x.groups.map(card).join("")+(x.note?`<p class="s">${esc(x.note)}</p>`:""):WAIT[e.dataset.extra]});
+ const J=D["定石"];$$("[data-groups]").forEach(e=>e.innerHTML=ORDER.map(i=>[...J.groups,...D["追加"].groups].find(g=>g.id==i)).filter(g=>g.page==e.dataset.groups).map(card).join(""));
+ $$("[data-extra]").forEach(e=>{const x=D["七並べ"];e.innerHTML=x&&x.groups?(x.lead?`<p>${esc(x.lead)}</p>`:"")+x.groups.map(card).join("")+(x.note?`<p class="s">${esc(x.note)}</p>`:""):WAIT[e.dataset.extra]});
  $$("[data-g]").forEach(b=>b.onclick=()=>{const id=b.dataset.g;open.has(id)?open.delete(id):open.add(id);draw()});
  $$(".opp").forEach(e=>{e.innerHTML="<span>相手</span>"+J.meta["相手"].map((n,i)=>`<button data-o="${i}" aria-pressed="${i==opp}">${n}</button>`).join("")});
  $$("[data-o]").forEach(b=>b.onclick=()=>{opp=+b.dataset.o;const k=[...b.parentNode.parentNode.querySelectorAll("[data-o]")].indexOf(b),s=b.closest("section");draw();s.querySelectorAll("[data-o]")[k].focus()});
@@ -117,8 +119,7 @@ function draw(){const f=document.activeElement&&document.activeElement.dataset&&
  $("#meter").setAttribute("aria-label",`平均順位が ${a.toFixed(2)}位 から ${b.toFixed(2)}位 に良くなる`);
  $("#meter").innerHTML=`<line x1="24" x2="416" y1="84" y2="84" stroke="var(--ink2)" stroke-width="2"/>`+[1,2,3,4].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="77" y2="91" stroke="var(--ink2)" stroke-width="2"/><text x="${X(v)}" y="116" text-anchor="middle" style="font-size:20px">${v}位</text>`).join("")
  +`<line x1="${X(a)}" x2="${X(b)+16}" y1="84" y2="84" stroke="var(--good)" stroke-width="10"/><path d="M${X(b)} 84l18-13v26z" fill="var(--good)"/><circle cx="${X(a)}" cy="84" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${X(a)+12}" y="34" style="font-size:20px">弱い札から順に</text><text x="${X(a)+12}" y="60" style="font-size:22px;font-weight:700">${a.toFixed(2)}位</text><text x="${X(b)+8}" y="34" text-anchor="end" style="font-size:20px">7か条で打つ</text><text x="${X(b)+8}" y="60" text-anchor="end" style="font-size:22px;font-weight:700;fill:var(--good)">${b.toFixed(2)}位</text>`}
-const WAIT={daifugo:`<div class="wait"><b>計算中</b><p>渡す札・捨てる札を、残り枚数や相手の強さごとに細かく分けた数字。もらった札でペアができる事まで入れた時の差。結果が出るまで、数字は載せません。</p></div>`,
-shichi:`<div class="wait it" tabindex="-1"><b>計算中</b><p>結果が出るまで、数字は載せません。調べているのは次の事です。</p><ul><li>出せる札を持っていて、わざと止めると得か</li><li>端(Aや K)から逆に出してよい決まりだと、何が変わるか</li><li>ジョーカーを必ず取る決まりと、取らなくてもよい決まりで、何が変わるか</li><li>4人の時と、ほかの人数の時</li></ul></div>`};
+const WAIT={shichi:`<div class="wait it" tabindex="-1"><b>計算中</b><p>結果が出るまで、数字は載せません。調べているのは次の事です。</p><ul><li>出せる札を持っていて、わざと止めると得か</li><li>端(Aや K)から逆に出してよい決まりだと、何が変わるか</li><li>ジョーカーを必ず取る決まりと、取らなくてもよい決まりで、何が変わるか</li><li>4人の時と、ほかの人数の時</li></ul></div>`};
 const items=()=>[...P[page].querySelectorAll(".it")].filter(e=>e.offsetParent);
 function move(d){const L=items();if(!L.length)return;let k=L.indexOf(document.activeElement);if(k<0)k=L.findIndex(e=>e.contains(document.activeElement));k=k<0?(d>0?0:L.length-1):Math.max(0,Math.min(L.length-1,k+d));L[k].focus({preventScroll:true});L[k].scrollIntoView({block:P[page].dataset.p=="rule"?"start":"nearest"})}
 const dlg=$("#dlg");$("#help").onclick=()=>dlg.showModal();$("#close").onclick=()=>dlg.close();
