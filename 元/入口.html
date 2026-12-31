@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大富豪 最善手と定石</title><link rel="icon" href="data:,"><meta name="claude:search" content="大富豪(大貧民)のゲーム中に、手札と場の札を押すと次に出す札が出る道具と、計算機どうしの大量の対戦で調べた定石をまとめたページ。最初に出す札、7渡しと10捨て、席順、革命と縛り、覚える札が、順位をどれだけ動かすかを棒で見せる。ルールは日本大富豪連盟の公式ルールを元にした非公式のまとめで、地方ルールは分けて載せる。大富豪に何局面あるかも数えた。">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大富豪 最善手と定石</title><link rel="icon" href="data:,"><meta name="claude:search" content="大富豪(大貧民)のゲーム中に、手札と場の札を押すと次に出す札が出る道具と、計算機どうしの大量の対戦で調べた定石をまとめたページ。最初に出す札、7渡しと10捨て、席順、革命と縛り、覚える札が、順位をどれだけ動かすかを棒で見せる。七並べで札を止める得とジョーカーの使い方も、人数と決まりを切り替えて見られる。ルールは日本大富豪連盟の公式ルールを元にした非公式のまとめで、地方ルールは分けて載せる。大富豪に何局面あるかも数えた。">
 <style>
 /*共通*/
 /*ルール*/
@@ -24,6 +24,7 @@ h1{font-size:clamp(23px,6vw,31px);line-height:1.4;margin:0 0 8px}h2{font-size:20
 .ax{display:flex;justify-content:space-between;font-size:13px;margin:10px 0 2px}.r{margin:10px 0}.r .n{display:flex;justify-content:space-between;gap:10px;font-size:15px;line-height:1.5}.r .v{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .t{position:relative;height:14px;background:linear-gradient(var(--ink2),var(--ink2)) 50% 0/2px 100% no-repeat,var(--sf);margin-top:2px}.t i{position:absolute;top:1px;bottom:1px}.t .gd{background:var(--good);right:calc(50% + 1px)}.t .bd{background:var(--bad);left:calc(50% + 1px)}.t .no{background:var(--ink2);left:calc(50% - 3px);width:6px}
 .steps{padding-left:1.5em}.steps li{margin:8px 0}.wait{border:2px dashed var(--ink2);border-radius:10px;padding:10px 14px;margin:14px 0}
+.sq{display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px}.sq div b{display:block;line-height:1.5}.sq .cd{font-size:19px}.sq div .s{display:block}.sq .cd.x{border-style:dashed;color:var(--ink2);font-weight:400;background:none}.sq .cd.me{background:var(--gw);border:2px solid var(--g)}.sel .opp{margin:8px 0}.sel .opp>span{min-width:4.6em}.sel button{padding:4px 11px}
 .tool{display:block;border:2px solid var(--g);border-radius:10px;padding:12px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}.tool b{display:block;font-size:19px;color:var(--g)}
 dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);color:var(--ink);max-width:min(440px,92vw)}dialog table{border-collapse:collapse;width:100%}dialog td{padding:6px 8px;border-bottom:1px solid var(--line)}kbd{border:1px solid var(--ink2);border-radius:5px;padding:1px 7px;font:inherit;white-space:nowrap}
 .it{scroll-margin-top:110px}.rule .it:focus{outline:none}.rule .it:focus-visible{outline:3px solid var(--g);outline-offset:6px;border-radius:4px}
@@ -69,8 +70,43 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <!--局面の数-->
 </section>
 <section data-p="shichi" data-t="七並べ" hidden>
-<h1>七並べ: 札を止めると得か</h1>
-<div data-extra="shichi"></div>
+<h1>七並べは、出せる札があっても止めた方が得</h1>
+<p>4人なら、止めない人は平均順位が <b class="bad">0.21〜0.73位</b> 悪くなります(決まりと相手で変わります)。パス3回は守りに取っておく物ではなく、最初に使って人を止める物です。</p>
+<div class="sq">
+<div><b>止める: 6 の先に、自分の札が1枚も無い</b><span class="cd x">A</span><span class="cd x">2</span><span class="cd x">3</span><span class="cd x">4</span><span class="cd x">5</span><span class="cd me">6</span><span class="cd">7</span><span class="s">出すと、人だけが助かる</span></div>
+<div><b>止めなくてよい: 6 の次の 5 も、自分の札</b><span class="cd x">A</span><span class="cd x">2</span><span class="cd x">3</span><span class="cd x">4</span><span class="cd me">5</span><span class="cd me">6</span><span class="cd">7</span><span class="s">次も自分の番で出せる。急がなくてもよい</span></div>
+<p class="s">緑の枠=自分の札、点線=人が持っている札、7=場に出ている札</p></div>
+<h2>覚える決まり5つ</h2>
+<div data-extra="rules"></div>
+<p class="s">点の例: 自分が 6・5・3、人が 4・2・A を持つ列の 6 は、先に自分の札が2枚、人の札が3枚。2×2−3=1点。次の 5 も自分の札なので、1点を足して2点。先が全部人の札の 6 は、0−5=−5点。</p>
+<h2>場の決まりと人数で、答えがどう変わるか</h2>
+<div class="sel" id="ssel"></div>
+<div class="key"><div class="good"><b>青 −</b>順位の数字が減る。良くなる</div><div class="bad"><b>赤 ＋</b>順位の数字が増える。悪くなる</div></div>
+<div id="snote" aria-live="polite"></div>
+<div data-extra="cards"></div>
+<h2>2つの決まりで、何が変わるか</h2>
+<ul>
+<li><b>打ち方の骨組みは、4通りとも同じ。</b>4人の時、別の決まり用の打ち方を持ち込んでも、悪くなるのは0.01〜0.09位。</li>
+<li><b>逆出しありだと、「必ず出す人」を相手に止める得が小さくなる。</b>4人の時、必ず引き取るなら0.41→0.21位、自由なら0.73→0.39位。</li>
+<li><b>引き取りが自由でも、ジョーカーは取る。</b>自由な時は「残り2枚以下の人が出たら急いで使う」の効き目が小さくなる。</li>
+</ul>
+<h2>言葉と、使ったルール</h2>
+<ul class="s">
+<li><b>逆出し</b>: K まで全部並んだ列は、A の側からも出せる(A まで並んだら K の側からも)。元の側からも出せる。<b>「逆出し」という名前は資料で見つからず、この形だと置きました。</b>「トンネル」と呼ばれる形に近い物です。遊び方が違えば、数字も変わります。</li>
+<li><b>ジョーカーの引き取り</b>: 自分の札の所に置かれたら、番でなくてもその札を出します。「必ず」はジョーカーを手札に入れる決まり、「自由」は取るか選べる決まり。取らなかったジョーカーは場から消えると置きました(資料には書かれていません)。</li>
+<li>札は52枚とジョーカー1枚。最初に 7 を4枚とも出す。パスは3回まで、4回目で脱落。脱落した人の札は場に並べる。ジョーカーで上がるのは反則。</li>
+<li>資料(2026年12月31日に確認): <a href="https://ja.wikipedia.org/wiki/7並べ">Wikipedia「7並べ」</a>、<a href="https://ja.wikibooks.org/wiki/トランプ/七並べ">ウィキブックス</a>、<a href="https://pagat.com/layout/shichinarabe.html">pagat.com</a>、<a href="https://stu48sevens.jp/helpedia/rule.html">アプリのルール説明</a>、<a href="https://bestcalendar.jp/games/shichinarabe">遊べるページの説明</a></li>
+</ul>
+<h2>この数字の限り</h2>
+<ul class="s">
+<li><b>本物の人との対戦では、確かめていません。</b>全部、計算機どうしの約50.6億試合の結果です。</li>
+<li>「必ず出す人」は、出せる札があれば必ず出す計算機です。<b>本物の人の平均ではありません。</b>「強い人」は、機械が探した打ち方の計算機です。</li>
+<li><b>5つの決まりで、機械が見つけた得の8割を取る目標に、届かなかった所があります。</b>強い人が相手: 5人と6人の「逆出しあり・自由」79%。必ず出す人が相手: 4人「逆出しあり・自由」77%、3人「逆出しなし・必ず」76%、6人「逆出しなし・必ず」79%、5人「逆出しあり」は必ずで30%・自由で61%。6人「逆出しあり」は取れないので、例外にしました。</li>
+<li>打ち方を探す計算は、もう良くならない所(伸びが0.01位未満)まで続けました。2人の「逆出しあり・自由」だけは最後が0.013位で、届いていません。</li>
+<li>4人の逆出しありは、先読みをさせると、あと0.05〜0.07位良くなりました。まだ良い打ち方があります。</li>
+<li>パスした人を見て「あの札を持っている」と読む事は、入れていません。</li>
+<li>1か所だけ変えた時の数字なので、足し算はできません。灰色の「差なし」は、差が誤差の3倍より小さいか、0.01位より小さい物です。</li>
+</ul>
 </section>
 <section data-p="rule" data-t="ルール" class="rule" hidden>
 <p class="s">印刷用: <a href="大富豪ルール.pdf">PDF(A4で2枚)</a></p>
@@ -86,7 +122,7 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 </ul></div>
 </main>
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="margin-top:0">キーボードの使い方</h2><table>
-<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>ページを変える</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>項目を選ぶ</td></tr><tr><td><kbd>Enter</kbd></td><td>開く・閉じる</td></tr><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>相手を 弱い・中くらい・強い に変える</td></tr><tr><td><kbd>?</kbd></td><td>この説明</td></tr><tr><td><kbd>Esc</kbd></td><td>説明を閉じる</td></tr></table><p><button id="close">閉じる</button></p></dialog>
+<tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>ページを変える</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>項目を選ぶ</td></tr><tr><td><kbd>Enter</kbd></td><td>開く・閉じる</td></tr><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>相手を 弱い・中くらい・強い に変える(七並べは 1 必ず出す人、2 強い人)</td></tr><tr><td><kbd>?</kbd></td><td>この説明</td></tr><tr><td><kbd>Esc</kbd></td><td>説明を閉じる</td></tr></table><p><button id="close">閉じる</button></p></dialog>
 <script>
 /*最善手js*/</script>
 <script>
@@ -99,7 +135,7 @@ const num=(x,n=2)=>(x<0?"−":"＋")+Math.abs(x).toFixed(n);
 $("#tabs").innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.dataset.t}</button>`).join("");
 $$("[data-i]").forEach(b=>b.onclick=()=>go(+b.dataset.i,b.classList.contains("it")));
 $$(".rule section").forEach(s=>{s.classList.add("it");s.tabIndex=-1});
-function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=["rule","best","count"].includes(names[page]);$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=["rule","best","count","shichi"].includes(names[page]);$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  try{history.replaceState(null,"","#"+names[page])}catch(e){}scrollTo(0,0);if(focus)$$("#tabs button")[page].focus({preventScroll:true})}
 // 並べる順。定石.json と 追加.json の項目をまぜて出す
 const ORDER=["zentai","gyakusan","saisho","kaesu","kaesu2","kirifuda","kakumei2","kakumei3","kakumei","kakumei4","shibari","seki","damashi","rule","nana","juu","itsu","oboeru","oboeru2"];
@@ -110,21 +146,29 @@ function card(g){const o=open.has(g.id),one=g.items.every(r=>r.d.length==1);
  return`<div class="g"><button class="it" data-g="${g.id}" aria-expanded="${o}"><b>${esc(g.title)}</b></button><div class="in"${o?"":" hidden"}><p>${esc(g.lead)}</p>${g.lines?`<ul>${g.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`:`<div class="ax"><span class="good">← 良くなる</span><span class="bad">悪くなる →</span></div>${bars(g)}${g.items.length>1&&g.items.every(r=>Math.min(...r.d)>0)&&g.aka!==""?`<p class="s">${esc(g.aka||"全部赤なのは、いちばん良い打ち方と比べているからです。1つに決めるなら、棒が短い物を選びます。")}</p>`:""}<p class="s">${esc(g.base)}。${one?"":`相手: ${D["定石"].meta["相手"][opp]}。`}誤差は±${Math.max(...g.items.map(r=>1.96*r.se[r.d.length==1?0:opp])).toFixed(3)}位まで(95%)。</p></div></div>`}`}
 function draw(){const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.g;
  const J=D["定石"];$$("[data-groups]").forEach(e=>e.innerHTML=ORDER.map(i=>[...J.groups,...D["追加"].groups].find(g=>g.id==i)).filter(g=>g.page==e.dataset.groups).map(card).join(""));
- $$("[data-extra]").forEach(e=>{const x=D["七並べ"];e.innerHTML=x&&x.groups?(x.lead?`<p>${esc(x.lead)}</p>`:"")+x.groups.map(card).join("")+(x.note?`<p class="s">${esc(x.note)}</p>`:""):WAIT[e.dataset.extra]});
+ drawS();
  $$("[data-g]").forEach(b=>b.onclick=()=>{const id=b.dataset.g;open.has(id)?open.delete(id):open.add(id);draw()});
- $$(".opp").forEach(e=>{e.innerHTML="<span>相手</span>"+J.meta["相手"].map((n,i)=>`<button data-o="${i}" aria-pressed="${i==opp}">${n}</button>`).join("")});
+ $$(".opp:not(.sel .opp)").forEach(e=>{e.innerHTML="<span>相手</span>"+J.meta["相手"].map((n,i)=>`<button data-o="${i}" aria-pressed="${i==opp}">${n}</button>`).join("")});
  $$("[data-o]").forEach(b=>b.onclick=()=>{opp=+b.dataset.o;const k=[...b.parentNode.parentNode.querySelectorAll("[data-o]")].indexOf(b),s=b.closest("section");draw();s.querySelectorAll("[data-o]")[k].focus()});
  if(f){const b=$(`[data-g="${f}"]`);b&&b.focus({preventScroll:true})}
  const a=J["例"]["前"],b=J["例"]["後"],X=v=>24+(v-1)/3*392;$("#big").textContent=Math.abs(b-a).toFixed(1);
  $("#meter").setAttribute("aria-label",`平均順位が ${a.toFixed(2)}位 から ${b.toFixed(2)}位 に良くなる`);
  $("#meter").innerHTML=`<line x1="24" x2="416" y1="84" y2="84" stroke="var(--ink2)" stroke-width="2"/>`+[1,2,3,4].map(v=>`<line x1="${X(v)}" x2="${X(v)}" y1="77" y2="91" stroke="var(--ink2)" stroke-width="2"/><text x="${X(v)}" y="116" text-anchor="middle" style="font-size:20px">${v}位</text>`).join("")
  +`<line x1="${X(a)}" x2="${X(b)+16}" y1="84" y2="84" stroke="var(--good)" stroke-width="10"/><path d="M${X(b)} 84l18-13v26z" fill="var(--good)"/><circle cx="${X(a)}" cy="84" r="9" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/><text x="${X(a)+12}" y="34" style="font-size:20px">弱い札から順に</text><text x="${X(a)+12}" y="60" style="font-size:22px;font-weight:700">${a.toFixed(2)}位</text><text x="${X(b)+8}" y="34" text-anchor="end" style="font-size:20px">7か条で打つ</text><text x="${X(b)+8}" y="60" text-anchor="end" style="font-size:22px;font-weight:700;fill:var(--good)">${b.toFixed(2)}位</text>`}
-const WAIT={shichi:`<div class="wait it" tabindex="-1"><b>計算中</b><p>結果が出るまで、数字は載せません。調べているのは次の事です。</p><ul><li>出せる札を持っていて、わざと止めると得か</li><li>端(Aや K)から逆に出してよい決まりだと、何が変わるか</li><li>ジョーカーを必ず取る決まりと、取らなくてもよい決まりで、何が変わるか</li><li>4人の時と、ほかの人数の時</li></ul></div>`};
+// 七並べ。人数・逆出し・引き取り・相手の4つを選ぶと、その条件の数字に変わる
+const SEL=[["人数",[2,3,4,5,6],n=>n+"人"],["逆出し",[0,1],n=>["なし","あり"][n]],["引き取り",[0,1],n=>["必ず","自由"][n]],["相手",[0,1],n=>["必ず出す人","強い人"][n]]],sel=[4,0,0,0];
+["s_tomeru","s_fuda"].forEach(i=>open.add(i));
+function drawS(){const x=D["七並べ"],c=x.cond[sel.join("_")],T=x.text;
+ $("[data-extra=rules]").innerHTML=`<ol class="steps">${x.rules.map(t=>`<li>${esc(t)}</li>`).join("")}</ol><div class="wait"><b>${esc(x.rei)}</b></div>`;
+ $("#ssel").innerHTML=SEL.map((s,i)=>`<div class="opp" role="group" aria-label="${s[0]}"><span>${s[0]}</span>${s[1].map(v=>`<button data-s="${i}_${v}" aria-pressed="${v==sel[i]}">${s[2](v)}</button>`).join("")}</div>`).join("");
+ $("#snote").innerHTML=c.rei?`<div class="wait"><b>${esc(c.note)}</b></div>`:`<p>${esc(c.note)}</p>`;
+ $("[data-extra=cards]").innerHTML=c.groups.map(([id,t,l,b,r])=>card({id,title:T[t],lead:T[l],base:T[b],aka:"",items:r.map(q=>({n:T[q[0]],d:[q[1]],se:[q[2]],no:[q[3]]})),lines:r.length?0:[]})).join("");
+ $$("[data-s]").forEach(e=>e.onclick=()=>{const[i,v]=e.dataset.s.split("_");sel[i]=+v;draw();$(`[data-s="${i}_${v}"]`).focus({preventScroll:true})})}
 const items=()=>[...P[page].querySelectorAll(".it")].filter(e=>e.offsetParent);
 function move(d){const L=items();if(!L.length)return;let k=L.indexOf(document.activeElement);if(k<0)k=L.findIndex(e=>e.contains(document.activeElement));k=k<0?(d>0?0:L.length-1):Math.max(0,Math.min(L.length-1,k+d));L[k].focus({preventScroll:true});L[k].scrollIntoView({block:P[page].dataset.p=="rule"?"start":"nearest"})}
 const dlg=$("#dlg");$("#help").onclick=()=>dlg.showModal();$("#close").onclick=()=>dlg.close();
 addEventListener("keydown",e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;if(e.key=="?"){e.preventDefault();dlg.open?dlg.close():dlg.showModal();return}if(dlg.open)return;
- const k=e.key;if(k=="ArrowRight")go(page+1,1);else if(k=="ArrowLeft")go(page-1,1);else if(k=="ArrowDown")move(1);else if(k=="ArrowUp")move(-1);else if("123".includes(k)){opp=+k-1;draw()}else return;e.preventDefault()});
+ const k=e.key;if(k=="ArrowRight")go(page+1,1);else if(k=="ArrowLeft")go(page-1,1);else if(k=="ArrowDown")move(1);else if(k=="ArrowUp")move(-1);else if("123".includes(k)){if(names[page]=="shichi"){if(k<3){sel[3]=k-1;draw()}}else{opp=+k-1;draw()}}else return;e.preventDefault()});
 addEventListener("hashchange",()=>{const i=names.indexOf(location.hash.slice(1));if(i>=0&&i!=page)go(i)});
 draw();go(Math.max(0,names.indexOf(location.hash.slice(1))));
 // サイトとして開いた時は data/*.json の新しい数字を読む。ファイルを直接開いた時は、中に入れてある同じ数字を使う
