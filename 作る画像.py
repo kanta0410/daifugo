@@ -6,7 +6,7 @@ import json
 import pathlib
 import tempfile
 
-from 組み立て import DOCS, read, run_chrome
+from 組み立て import DOCS, count_body, read, run_chrome
 
 J = json.loads((DOCS / "data" / "定石.json").read_text(encoding="utf-8"))
 G = {g["id"]: g for g in J["groups"]}
@@ -24,6 +24,10 @@ table{border-collapse:collapse;width:100%}td{border-bottom:2px solid #d5dbd8;pad
 """
 KEY = '<div class="key"><span class="good">青 − 順位が良くなる</span><span class="bad">赤 ＋ 順位が悪くなる</span></div>'
 FOOT = "計算機どうしの対戦の結果。人どうしでは確かめていません。11バック・7渡し・10捨てあり、交換・階段・都落ちなしで計算。数字は平均順位の差(1位が一番良い)。"
+
+
+COUNT = count_body()
+CSS += read("局面の数.css").replace("height:20px", "height:30px") + ".cn{margin:20px 0}sup{font-size:.7em;line-height:0}"
 
 
 def card(t):
@@ -78,6 +82,9 @@ PAGES = {
                 + "<h2>縛り: 同じ数字で選べるなら掛ける</h2>" + bars("shibari", {0, 1, 2}, [f"同じマークのもっと強い札が手元に{k}枚" for k in range(3)], 0.68), FOOT),
     "6_覚える札": ("覚える札は、この4種類だけでいい", cards("A 2 Jo ♠3") + "<p>何枚出たかを数える。革命中は、3と4も数える。</p>" + KEY + "<h2>4種類だけ数える時と比べた差</h2>" + bars("oboeru", top=0.52)
                + "<h2>数えて何をするか</h2><p>「出せばだれにも返されない札」が分かる。それ以外が1組だけになったら、返されない札から全部出して上がる。</p><h2>これをやらないと</h2>" + bars("gyakusan", top=0.52), FOOT),
+    "7_何局面あるか": ("大富豪は何局面あるか", "<h2>途中の局面は、オセロより多く、チェスより少ない</h2>" + COUNT[COUNT.index('<div class="cn">'):COUNT.index("<h2>正確に")]
+                 + "<h2>何を1局面と数えたか</h2><p>だれがどの札を持つか・出た札・場の札・革命・しばり・パス・番。1つでも違えば別の局面。</p>",
+                 "4人、54枚を全部配る時。棒の長さはけた数。配り方は正確な数、途中の局面は「必ずこれより多い」数と「これより多くはならない」数。ほかのゲームの出典: Tromp(囲碁・チェス)、石井・田中 2024(将棋)、Takizawa 2023(オセロ)。数え方はゲームごとに違う。"),
 }
 
 if __name__ == "__main__":

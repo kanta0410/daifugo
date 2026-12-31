@@ -1,0 +1,31 @@
+<div class="bt w" id="bt">
+<div>
+<h1 id="bt-h">持っている札を押すと、出す札が出る</h1>
+<div class="md" role="group" aria-label="押した札の入れ先"><button data-m="hand">手札</button><button data-m="field">場の札</button><button data-m="seen">使い終わり</button></div>
+<div class="pad" id="bt-pad"></div>
+<div class="su" id="bt-su"></div>
+<p class="s" id="bt-hint" aria-live="polite"></p>
+<div class="row"><b>手札</b><div id="bt-hand"></div></div>
+<div class="row"><b>場</b><div id="bt-field"></div></div>
+<div class="row"><b>状態</b><div id="bt-flag"></div></div>
+</div>
+<div>
+<div class="ans" id="bt-ans" aria-live="polite"></div>
+</div>
+<div class="r2">
+<div class="tp"><button id="bt-undo">1つ戻す</button><button id="bt-new">新しい勝負</button><button id="bt-help">キー(?)</button></div>
+<details id="bt-pd"><summary>相手の残り枚数・パス(入れなくても動く)</summary><div id="bt-pl"></div></details>
+<details><summary>この答えは、どれくらい当たるか</summary><div id="bt-acc"></div></details>
+<details><summary>ルールを変える</summary><div id="bt-ru"></div><p class="s">4人用です。階段・札の交換・都落ちは計算に入っていません。学習はすべて「あり」のルールで行ったので、変えると答えは少し粗くなります。</p></details>
+</div>
+</div>
+<dialog id="bth" aria-label="キーボードの使い方"><h2 style="margin:0 0 6px;font-size:19px">キーボードの使い方</h2><table>
+<tr><td><kbd>3</kbd>〜<kbd>9</kbd> <kbd>0</kbd> <kbd>J</kbd> <kbd>Q</kbd> <kbd>K</kbd> <kbd>A</kbd> <kbd>2</kbd></td><td>札を入れる。10 は 0 か 1 0。ジョーカーは <kbd>X</kbd></td></tr>
+<tr><td><kbd>S</kbd> <kbd>H</kbd> <kbd>D</kbd> <kbd>C</kbd></td><td>先に押すと、次の1枚が ♠ ♥ ♦ ♣ になる(省いてよい)</td></tr>
+<tr><td><kbd>Space</kbd></td><td>手札と場を切りかえる。<kbd>V</kbd> は使い終わりの札</td></tr>
+<tr><td><kbd>Enter</kbd></td><td>緑のボタン(この札を出した、など)</td></tr>
+<tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>2番目・3番目の手を選ぶ</td></tr>
+<tr><td><kbd>P</kbd> / <kbd>F</kbd></td><td>自分がパスした / 場が流れた</td></tr>
+<tr><td><kbd>O</kbd></td><td>すすめと違う札を出した</td></tr>
+<tr><td><kbd>R</kbd> <kbd>B</kbd> <kbd>L</kbd></td><td>革命・11バック・しばりの切りかえ</td></tr>
+<tr><td><kbd>Backspace</kbd></td><td>1つ戻す。<kbd>N</kbd> は新しい勝負</td></tr></table><p><button id="bth-x">閉じる</button></p></dialog>

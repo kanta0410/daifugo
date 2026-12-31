@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大富豪のルールと定石</title><link rel="icon" href="data:,"><meta name="claude:search" content="大富豪(大貧民)のルールと、計算機どうしの大量の対戦で調べた定石をまとめたページ。最初に出す札、7渡しと10捨て、席順、革命と縛り、覚える札が、順位をどれだけ動かすかを棒で見せる。ルールは日本大富豪連盟の公式ルールを元にした非公式のまとめで、地方ルールは分けて載せる。">
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大富豪 最善手と定石</title><link rel="icon" href="data:,"><meta name="claude:search" content="大富豪(大貧民)のゲーム中に、手札と場の札を押すと次に出す札が出る道具と、計算機どうしの大量の対戦で調べた定石をまとめたページ。最初に出す札、7渡しと10捨て、席順、革命と縛り、覚える札が、順位をどれだけ動かすかを棒で見せる。ルールは日本大富豪連盟の公式ルールを元にした非公式のまとめで、地方ルールは分けて載せる。大富豪に何局面あるかも数えた。">
 <style>
 /*共通*/
 /*ルール*/
+/*最善手css*/
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .nav div{max-width:820px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px;padding:4px 8px}
 .nav button{flex:1 1 auto;padding:4px 8px;border:0;border-bottom:3px solid transparent;background:none;border-radius:0}
@@ -30,23 +31,18 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 </style></head><body>
 <nav class="nav" aria-label="ページ"><div id="tabs"></div></nav>
 <main>
-<section data-p="top" data-t="はじめ">
+<section data-p="best" data-t="最善手">
+<!--最善手-->
+<p class="s" style="max-width:980px;margin:14px auto">計算はこの端末の中だけで行い、どこにも送りません。前に作った道具: <a href="道具/かんたんナビ.html">かんたんナビ</a>、<a href="道具/くわしい版.html">くわしい版</a>。<button id="help" hidden>使い方</button></p>
+</section>
+<section data-p="joseki" data-t="定石" hidden>
 <h1>大富豪は「弱い札から順に」をやめると、平均で <span id="big" class="good"></span> 位ぶん良くなる</h1>
 <p>計算機どうしで何十万回も対戦させて、どの出し方が得かを調べました。</p>
-<div class="meter"><svg id="meter" viewBox="0 0 440 132" role="img"></svg><p class="s">4人の平均順位。相手の3人が「弱い札から順に」出す時。7か条は「定石」のページにあります。</p></div>
+<div class="meter"><svg id="meter" viewBox="0 0 440 132" role="img"></svg><p class="s">4人の平均順位。相手の3人が「弱い札から順に」出す時。7か条は下にあります。</p></div>
 <h2>数字は小さいほど良い</h2>
 <div class="key"><div class="good"><b>青 −0.15</b>順位の数字が減る。良くなる</div><div class="bad"><b>赤 ＋0.15</b>順位の数字が増える。悪くなる</div></div>
 <p class="s">1位がいちばん良く、4位がいちばん下。全員が同じ強さなら平均は2.5位です。棒が長いほど、順位が大きく動きます。</p>
-<h2>見る所</h2>
-<ul class="menu" id="menu"></ul>
-<p class="s">キーボードだけでも使えます。<button id="help">使い方(?)</button></p>
-</section>
-<section data-p="rule" data-t="ルール" class="rule" hidden>
-<p class="s">印刷用: <a href="大富豪ルール.pdf">PDF(A4で2枚)</a></p>
-<!--ルール本文-->
-</section>
-<section data-p="joseki" data-t="定石" hidden>
-<h1>定石: 何をすると、順位がどれだけ動くか</h1>
+
 <div class="wait"><b>この数字は、公式ルールの数字ではありません。</b>11バック・7渡し・10捨てを入れ、階段・交換・都落ちを入れずに計算しました。</div>
 <h2>自分の番で考える順(7か条)</h2>
 <ol class="steps">
@@ -62,13 +58,6 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <div class="opp" role="group" aria-label="相手の強さ"></div>
 <div data-groups="2"></div>
 </section>
-<section data-p="tool" data-t="出す札を選ぶ" hidden>
-<h1>手札を入れると、出す札が出る</h1>
-<p>持っている札を押すだけです。計算はこの端末の中で行い、どこにも送りません。</p>
-<a class="tool it" href="道具/かんたんナビ.html"><b>かんたんナビ</b>1手ずつ「この札を出す」と、その理由が出る。遊びながら使う人向け</a>
-<a class="tool it" href="道具/くわしい版.html"><b>くわしい版</b>候補の札を全部くらべる。作戦や札ごとの数字も見られる</a>
-<p class="s">11バック・7渡し・10捨てありのルールで計算します。階段・交換・都落ちは入っていません。相手の札は、くじで仮に配って何度も最後まで打ち、平均が良い札を選びます。</p>
-</section>
 <section data-p="seven" data-t="7・10・覚える札" hidden>
 <h1>7で渡す札、10で捨てる札、覚える札</h1>
 <p>どちらも「1枚だけの弱い札」。覚えるのは A・2・ジョーカー・♠3 の4種類。</p>
@@ -77,9 +66,16 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <div data-groups="4"></div>
 <div data-extra="daifugo"></div>
 </section>
+<section data-p="count" data-t="何局面あるか" hidden>
+<!--局面の数-->
+</section>
 <section data-p="shichi" data-t="七並べ" hidden>
 <h1>七並べ: 札を止めると得か</h1>
 <div data-extra="shichi"></div>
+</section>
+<section data-p="rule" data-t="ルール" class="rule" hidden>
+<p class="s">印刷用: <a href="大富豪ルール.pdf">PDF(A4で2枚)</a></p>
+<!--ルール本文-->
 </section>
 <div id="lim"><h2>この数字の限り</h2>
 <ul class="s">
@@ -92,18 +88,18 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <dialog id="dlg" aria-labelledby="dh"><h2 id="dh" style="margin-top:0">キーボードの使い方</h2><table>
 <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>ページを変える</td></tr><tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>項目を選ぶ</td></tr><tr><td><kbd>Enter</kbd></td><td>開く・閉じる</td></tr><tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>相手を 弱い・中くらい・強い に変える</td></tr><tr><td><kbd>?</kbd></td><td>この説明</td></tr><tr><td><kbd>Esc</kbd></td><td>説明を閉じる</td></tr></table><p><button id="close">閉じる</button></p></dialog>
 <script>
+/*最善手js*/</script>
+<script>
 let D=/*データ*/null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=$$("section[data-p]"),names=P.map(p=>p.dataset.p);
-const ABOUT={rule:"強さ、出せる形、反則、交換、地方ルール",joseki:"最初に出す札、席順、革命、縛り",tool:"手札を押すと、次の1手が出る",seven:"渡す札・捨てる札・数える札",shichi:"札を止める、端から出す、ジョーカー"};
 let page=0,opp=1,open=new Set(["zentai","nana"]);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=x=>(x<0?"−":"＋")+Math.abs(x).toFixed(2);
 $("#tabs").innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.dataset.t}</button>`).join("");
-$("#menu").innerHTML=P.slice(1).map((p,i)=>`<li><button class="it" data-i="${i+1}"><b>${p.dataset.t}</b>${ABOUT[p.dataset.p]}</button></li>`).join("");
 $$("[data-i]").forEach(b=>b.onclick=()=>go(+b.dataset.i,b.classList.contains("it")));
 $$(".rule section").forEach(s=>{s.classList.add("it");s.tabIndex=-1});
-function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=names[page]=="rule";$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=["rule","best","count"].includes(names[page]);$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  try{history.replaceState(null,"","#"+names[page])}catch(e){}scrollTo(0,0);if(focus)$$("#tabs button")[page].focus({preventScroll:true})}
 function bars(g){const pick=r=>r.d.length==1?0:opp,max=Math.max(...g.items.flatMap(r=>r.d.map(Math.abs)));
  return g.items.map(r=>{const k=pick(r),d=r.d[k],se=r.se[k],no=Math.abs(d)<3*se||Math.abs(d)<.005,c=no?"":d<0?"good":"bad",w=(Math.abs(d)/max*49).toFixed(1);
