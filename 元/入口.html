@@ -25,6 +25,7 @@ h1{font-size:clamp(23px,6vw,31px);line-height:1.4;margin:0 0 8px}h2{font-size:20
 .t{position:relative;height:14px;background:linear-gradient(var(--ink2),var(--ink2)) 50% 0/2px 100% no-repeat,var(--sf);margin-top:2px}.t i{position:absolute;top:1px;bottom:1px}.t .gd{background:var(--good);right:calc(50% + 1px)}.t .bd{background:var(--bad);left:calc(50% + 1px)}.t .no{background:var(--ink2);left:calc(50% - 3px);width:6px}
 .steps{padding-left:1.5em}.steps li{margin:8px 0}.wait{border:2px dashed var(--ink2);border-radius:10px;padding:10px 14px;margin:14px 0}
 .sq{display:grid;gap:10px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:10px}.sq div b{display:block;line-height:1.5}.sq .cd{font-size:19px}.sq div .s{display:block}.sq .cd.x{border-style:dashed;color:var(--ink2);font-weight:400;background:none}.sq .cd.me{background:var(--gw);border:2px solid var(--g)}.sel .opp{margin:8px 0}.sel .opp>span{min-width:4.6em}.sel button{padding:4px 11px}
+.cmp{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px;line-height:1.5}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left}.cmp th+th,.cmp td+td{text-align:right;width:5.2em}.cmp td:last-child{font-weight:700}
 .tool{display:block;border:2px solid var(--g);border-radius:10px;padding:12px 14px;margin:12px 0;text-decoration:none;color:var(--ink)}.tool b{display:block;font-size:19px;color:var(--g)}
 dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);color:var(--ink);max-width:min(440px,92vw)}dialog table{border-collapse:collapse;width:100%}dialog td{padding:6px 8px;border-bottom:1px solid var(--line)}kbd{border:1px solid var(--ink2);border-radius:5px;padding:1px 7px;font:inherit;white-space:nowrap}
 .it{scroll-margin-top:110px}.rule .it:focus{outline:none}.rule .it:focus-visible{outline:3px solid var(--g);outline-offset:6px;border-radius:4px}
@@ -55,9 +56,37 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <li><b>自分から出す時は、真ん中から。</b>5〜Qの3枚組 → 9に近い1枚札 → 5〜Qのペア → ほかは弱い方から。</li>
 <li><b>革命は、残りの手札で3〜6がQ〜2より多い時だけ。</b>4枚以上多ければ、はっきり得。ジョーカー入りは、もっと弱い札だらけの時だけ。</li>
 </ol>
+<h2>慣れたら足す4つ</h2>
+<p><b>初めの人は、7か条だけでよいです。</b>この4つは、強化学習で育てた計算機と7か条を比べて見つけました。合わせて平均0.033位良くなります(標準誤差0.001)。</p>
+<ol class="steps">
+<li><b>7渡し・10捨て:</b> 1枚だけの弱い札が無いなら、3〜5 の組を崩して渡さない・捨てない。</li>
+<li><b>返す時:</b> 弱い数が3種類以上あり、相手が全員4枚以上なら、2 の2枚組で返さない。</li>
+<li><b>自分から出す時:</b> 次の人が7枚以上なら、7 の2枚組を出さない。</li>
+<li><b>10捨て:</b> 自分が残り3枚以下で切り札があるなら、Q 以上を捨てない。</li>
+</ol>
+<p class="s">言葉: 弱い数=3〜9(8は除く)。切り札=8・2・ジョーカー。革命中は強さを逆に読みます(2 の代わりに 3、など)。確実に上がり切れる時は、この4つより上がるのが先です。</p>
+<div data-groups="tasu"></div>
+<p><b>7か条とちがう所</b></p>
+<ul class="s">
+<li><b>7か条の2と重なる</b>: 1つ目は「ペアは崩さない」とほぼ同じ向きです。0.033位は、ペアを崩す事もあった、直す前の7か条に足した数字です。今の7か条の2をもう守っている人の得は測っていませんが、これより小さいはずです。</li>
+<li><b>7か条の3・6の例外</b>: 2つ目は「2はけちらない」の例外、3つ目は「5〜Qのペアを出す」の例外です。書いた条件の時だけ、こちらを使います。</li>
+<li><b>7か条の2の例外</b>: 4つ目は「1枚だけの札を手放す」の例外です。終わりぎわだけ、Q 以上を残します。</li>
+</ul>
 <h2>1か所だけ変えると、どうなるか</h2>
 <div class="opp" role="group" aria-label="相手の強さ"></div>
 <div data-groups="2"></div>
+<h2>一番強い計算機は、どう打つか</h2>
+<p><b>序盤は多めにパスして、ジョーカーと8を後ろへ残し、残りが少なくなったら逃さず返す。</b>計算機どうしで約2,975万局打って育てた、先読みをしない中では今までで一番強い計算機の打ち方です。</p>
+<div id="rlt"></div>
+<p class="s">8の数字には「もう勝ちが決まった後に、どの順で出すか」の違いも混ざるので、差は大きめに見えているかもしれません。</p>
+<div data-groups="saikyo"></div>
+<p><b>まだ分からない事</b></p>
+<ul class="s">
+<li>人の上級者とは、まだ対戦していません。</li>
+<li>言葉にできたのは、ごく一部です。7か条との差0.62位のうち、4つの決まりに移せたのは0.033位だけ。残りは細かい判断の積み重ねで、まだ説明できません。</li>
+<li>先読みする打ち方の方が、まだ少し強いかもしれません。前に試した時は約2.33位でしたが、配り札が別なので、直接は比べられません。</li>
+<li>学習は1回ずつで、終わりの時もまだ少しずつ良くなっていました。これが上限ではありません。</li>
+</ul>
 </section>
 <section data-p="seven" data-t="7・10・覚える札" hidden>
 <h1>7で渡す札、10で捨てる札、覚える札</h1>
@@ -115,7 +144,7 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 <div id="lim"><h2>この数字の限り</h2>
 <ul class="s">
 <li>計算機どうしの対戦の結果です。人どうしの対戦では確かめていません。</li>
-<li>「弱い」相手は、弱い札から順に出す計算機。「中くらい」は、札の大事さの点数を自動で調整した計算機。「強い」は、先読みの答えをまねて学習した計算機です。定石に全部従っているのではなく、定石どおりの人よりはっきり強い相手です。</li>
+<li>「弱い」相手は、弱い札から順に出す計算機。「中くらい」は、札の大事さの点数を自動で調整した計算機。「強い」は、先読みの答えをまねて学習した計算機です(12月27日の「これまでの強い計算機」と、席順と12月31日の計算で使った「前の最強」の2つの版があります)。定石に全部従っているのではなく、定石どおりの人よりはっきり強い相手です。</li>
 <li>1か所だけ変えた時の数字なので、いくつかを足し算する事はできません。</li>
 <li>灰色は、差がはっきりしない物です(差が誤差の3倍より小さい、または別の配り札で確かめて同じにならなかった)。</li>
 <li>まず出す札・7渡し・10捨て・組を崩す・革命・覚える札・だましは、12月31日に計算し直した新しい数字です。</li>
@@ -129,7 +158,7 @@ dialog{border:1px solid var(--ink2);border-radius:12px;background:var(--bg);colo
 let D=/*データ*/null;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const P=$$("section[data-p]"),names=P.map(p=>p.dataset.p);
-let page=0,opp=1,open=new Set(["zentai","nana"]);
+let page=0,opp=1,open=new Set(["zentai","nana","tasu","saikyo"]);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const num=(x,n=2)=>(x<0?"−":"＋")+Math.abs(x).toFixed(n);
 $("#tabs").innerHTML=P.map((p,i)=>`<button data-i="${i}">${p.dataset.t}</button>`).join("");
@@ -138,14 +167,15 @@ $$(".rule section").forEach(s=>{s.classList.add("it");s.tabIndex=-1});
 function go(i,focus){page=(i+P.length)%P.length;P.forEach((p,k)=>p.hidden=k!=page);$("#lim").hidden=["rule","best","count","shichi"].includes(names[page]);$$("#tabs button").forEach((b,k)=>k==page?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  try{history.replaceState(null,"","#"+names[page])}catch(e){}scrollTo(0,0);if(focus)$$("#tabs button")[page].focus({preventScroll:true})}
 // 並べる順。定石.json と 追加.json の項目をまぜて出す
-const ORDER=["zentai","gyakusan","saisho","kaesu","kaesu2","kirifuda","kakumei2","kakumei3","kakumei","kakumei4","shibari","seki","damashi","rule","nana","juu","itsu","oboeru","oboeru2"];
+const ORDER=["tasu","saikyo","gyaku","zentai","gyakusan","saisho","kaesu","kaesu2","kirifuda","kakumei2","kakumei3","kakumei","kakumei4","shibari","seki","damashi","rule","nana","juu","itsu","oboeru","oboeru2"];
 function bars(g){const pick=r=>r.d.length==1?0:opp,max=Math.max(...g.items.flatMap(r=>r.d.map(Math.abs)));
  return g.items.map(r=>{const k=pick(r),d=r.d[k],se=r.se[k],no=r.no?r.no[k]:Math.abs(d)<3*se||Math.abs(d)<.005,c=no?"":d<0?"good":"bad",w=(Math.abs(d)/max*49).toFixed(1);
  return`<div class="r"><div class="n"><span>${esc(r.n)}</span><span class="v ${c}">${num(d,g.dec)}位${no?" 差なし":d<0?" 良い":" 悪い"}</span></div><div class="t"><i class="${no?"no":d<0?"gd":"bd"}"${no?"":` style="width:${w}%"`}></i></div></div>`}).join("")}
 function card(g){const o=open.has(g.id),one=g.items.every(r=>r.d.length==1);
  return`<div class="g"><button class="it" data-g="${g.id}" aria-expanded="${o}"><b>${esc(g.title)}</b></button><div class="in"${o?"":" hidden"}><p>${esc(g.lead)}</p>${g.lines?`<ul>${g.lines.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`:`<div class="ax"><span class="good">← 良くなる</span><span class="bad">悪くなる →</span></div>${bars(g)}${g.items.length>1&&g.items.every(r=>Math.min(...r.d)>0)&&g.aka!==""?`<p class="s">${esc(g.aka||"全部赤なのは、いちばん良い打ち方と比べているからです。1つに決めるなら、棒が短い物を選びます。")}</p>`:""}<p class="s">${esc(g.base)}。${one?"":`相手: ${D["定石"].meta["相手"][opp]}。`}誤差は±${Math.max(...g.items.map(r=>1.96*r.se[r.d.length==1?0:opp])).toFixed(3)}位まで(95%)。</p></div></div>`}`}
 function draw(){const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.g;
- const J=D["定石"];$$("[data-groups]").forEach(e=>e.innerHTML=ORDER.map(i=>[...J.groups,...D["追加"].groups].find(g=>g.id==i)).filter(g=>g.page==e.dataset.groups).map(card).join(""));
+ const J=D["定石"];$$("[data-groups]").forEach(e=>e.innerHTML=ORDER.map(i=>[...J.groups,...D["追加"].groups,...D["強化学習"].groups].find(g=>g.id==i)).filter(g=>g.page==e.dataset.groups).map(card).join(""));
+ $("#rlt").innerHTML=`<table class="cmp"><tr><th>場面</th><th>これまで</th><th>一番強い</th></tr>${D["強化学習"].table.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table>`;
  drawS();
  $$("[data-g]").forEach(b=>b.onclick=()=>{const id=b.dataset.g;open.has(id)?open.delete(id):open.add(id);draw()});
  $$(".opp:not(.sel .opp)").forEach(e=>{e.innerHTML="<span>相手</span>"+J.meta["相手"].map((n,i)=>`<button data-o="${i}" aria-pressed="${i==opp}">${n}</button>`).join("")});
